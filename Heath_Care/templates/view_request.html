@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <h2>Request Details</h2>
+  <div class="card mt-3" style="max-width: 600px;">
+    <div class="card-body text-center">
+      {% if req.photo %}
+      <img src="{{ url_for('static', filename='uploads/' ~ req.photo) }}" width="150" class="img-thumbnail mb-3">
+      {% endif %}
+      <h4>{{ req.name }}</h4>
+      <p><strong>Role:</strong> {{ req.role }}</p>
+      {% if req.role == 'doctor' %}
+        <p><strong>Age:</strong> {{ req.age }}</p>
+      {% elif req.role == 'patient' %}
+        <p><strong>Problem:</strong> {{ req.issue }}</p>
+        <p><strong>Age:</strong> {{ req.age }}</p>
+      {% elif req.role == 'staff' %}
+        <p><strong>Work:</strong> {{ req.work }}</p>
+      {% endif %}
+      <p><strong>Status:</strong> {{ req.status }}</p>
+      {% if req.status == 'Pending' %}
+      <a href="{{ url_for('approve_request', req_id=req.id) }}" class="btn btn-success">Approve</a>
+      <a href="{{ url_for('reject_request', req_id=req.id) }}" class="btn btn-danger">Reject</a>
+      {% endif %}
+
+      <a href="{{ url_for('view_requests') }}" class="btn btn-secondary mt-2">Back to Requests</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="card p-3" style="max-width:300px; position:relative;">
+    <!-- Three-dot menu -->
+  <div class="dropdown position-absolute top-0 end-0 m-3">
+  <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+    &#8230;
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item" href="{{ url_for('logout') }}">Logout</a></li>
+    <li><a class="dropdown-item" href="{{ url_for('delete_request') }}">Delete Account</a></li>
+    <li><a class="dropdown-item" href="{{ url_for('update_profile') }}">Update Profile</a></li>
+  </ul>
+</div>
+    {% if user.photo %}
+      <img src="{{ url_for('static', filename='uploads/' ~ user.photo) }}" class="img-thumbnail mb-2" width="150">
+    {% endif %}
+    <p><strong>Name:</strong> {{ user.name }}</p>
+    <p><strong>Role:</strong> {{ user.role | capitalize }}</p>
+    <p><strong>Age:</strong> {{ user.age }}</p>
+    {% if user.issue %}<p><strong>Issue:</strong> {{ user.issue }}</p>{% endif %}
+    {% if user.work %}<p><strong>Work:</strong> {{ user.work }}</p>{% endif %}
+    <p><strong>Status:</strong> {{ user.status }}</p>
+</div>
+{% endblock %}

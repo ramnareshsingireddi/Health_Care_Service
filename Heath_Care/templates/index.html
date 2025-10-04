@@ -1,0 +1,21 @@
+{% extends "base.html" %} 
+{% block content %}
+<div class="container mt-5 text-center">
+  <h1>Welcome to Health Care Service</h1>
+  <p class="lead">Please Login/Singup:</p>
+
+  <div class="row justify-content-center mt-4">
+    <div class="col-md-3 mb-3">
+      <a href="{{ url_for('sign_up') }}" class="btn btn-primary btn-block">User Sign Up</a>
+    </div>
+    <div class="col-md-3 mb-3">
+      <a href="{{ url_for('login') }}" class="btn btn-success btn-block">User Login</a>
+    </div>
+    <div class="col-md-3 mb-3">
+      <a href="{{ url_for('admin_sign_up') }}" class="btn btn-warning btn-block">Admin Sign Up</a>
+    </div>
+    <div class="col-md-3 mb-3">
+      <a href="{{ url_for('admin_login') }}" class="btn btn-danger btn-block">Admin Login</a>
+    </div>
+  </div>
+{% endblock %}

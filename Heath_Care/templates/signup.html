@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Sign Up</h2>
+<form method="POST" enctype="multipart/form-data">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">{{ form.name.label }} {{ form.name(class="form-control") }}</div>
+  <div class="mb-3">{{ form.age.label }} {{ form.age(class="form-control") }}</div>
+  <div class="mb-3">{{ form.email.label }} {{ form.email(class="form-control") }}</div>
+  <div class="mb-3">{{ form.password.label }} {{ form.password(class="form-control") }}</div>
+  <div class="mb-3">{{ form.role.label }} {{ form.role(class="form-select") }}</div>
+  <div class="mb-3">{{ form.photo.label }} {{ form.photo(class="form-control") }}</div>
+  <div class="mb-3">{{ form.issue.label }} {{ form.issue(class="form-control") }}</div>
+  <div class="mb-3">{{ form.work.label }} {{ form.work(class="form-control") }}</div>
+  {{ form.submit(class="btn btn-primary") }}
+</form>
+{% endblock %}
+ <!-- if form.photo.data:
+            photo_name=save_photo(form.photo.data)
+            user.photo=photo_name  -->
